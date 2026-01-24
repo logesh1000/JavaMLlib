@@ -10,6 +10,8 @@ repositories {
 }
 
 dependencies {
+    implementation 'io.github.beehive-lab:tornado-api:2.2.0'
+    implementation 'io.github.beehive-lab:tornado-matrices:2.2.0'
     testImplementation platform('org.junit:junit-bom:5.9.1')
     testImplementation 'org.junit.jupiter:junit-jupiter'
 }

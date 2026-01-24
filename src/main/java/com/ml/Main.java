@@ -1,19 +1,40 @@
 package com.ml;
 
-// Press Shift twice to open the Search Everywhere dialog and type `show whitespaces`,
-// then press Enter. You can now see whitespace characters in your code.
+import com.ml.nn.activation.Sigmoid;
+import com.ml.nn.core.Layer;
+import com.ml.nn.core.NeuralNetwork;
+import com.ml.nn.loss.MeanSquaredError;
+import com.ml.nn.optimizer.SGD;
+
 public class Main {
     public static void main(String[] args) {
-        // Press Alt+Enter with your caret at the highlighted text to see how
-        // IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        NeuralNetwork nn = new NeuralNetwork(new MeanSquaredError());
+        nn.addLayer(new Layer(2, 2, new Sigmoid(), new SGD(0.05)));
+        nn.addLayer(new Layer(2, 1, new Sigmoid(), new SGD(0.05)));
 
-        // Press Shift+F10 or click the green arrow button in the gutter to run the code.
-        for (int i = 1; i <= 5; i++) {
+        double[][] inputs = {
+                {0, 0},
+                {0, 1},
+                {1, 0},
+                {1, 1}
+        };
 
-            // Press Shift+F9 to start debugging your code. We have set one breakpoint
-            // for you, but you can always add more by pressing Ctrl+F8.
-            System.out.println("i = " + i);
+        double[][] outputs = {
+                {0},
+                {1},
+                {1},
+                {0}
+        };
+        for (int epoch = 0; epoch < 100000; epoch++) {
+            for (int i = 0; i < inputs.length; i++) {
+                nn.train(inputs[i], outputs[i]);
+            }
         }
+
+        for (double[] input : inputs) {
+            double[] prediction = nn.predict(input);
+            System.out.println(input[0] + " XOR " + input[1] + " = " + prediction[0]);
+        }
+
     }
 }
